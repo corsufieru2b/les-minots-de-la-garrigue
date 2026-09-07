@@ -1,17 +1,12 @@
 import { serverEnv } from "@/config/env";
 
 type TurnstileResponse = {
-  "error-codes"?: string[];
-  hostname?: string;
   success?: boolean;
 };
 
 export async function verifyTurnstileToken(token: string, remoteIp: string) {
-  // Temporary diagnostic: confirms whether the secret is actually present at runtime, without ever logging its value.
-  console.error("Turnstile check", { hasTurnstileSecret: Boolean(serverEnv.TURNSTILE_SECRET_KEY) });
-
   if (!serverEnv.TURNSTILE_SECRET_KEY) {
-    throw new Error("TURNSTILE_CONFIG_MISSING");
+    throw new Error("Turnstile configuration is missing.");
   }
 
   if (!token) {
@@ -35,21 +30,14 @@ export async function verifyTurnstileToken(token: string, remoteIp: string) {
       method: "POST",
     });
   } catch {
-    throw new Error("TURNSTILE_NETWORK_ERROR");
+    throw new Error("Turnstile verification failed.");
   }
 
   if (!response.ok) {
-    throw new Error(`TURNSTILE_HTTP_NOT_OK:${response.status}`);
+    throw new Error("Turnstile verification failed.");
   }
 
   const payload = (await response.json()) as TurnstileResponse;
-
-  // Temporary diagnostic: Cloudflare's own success/error-codes, never the secret or the user token.
-  console.error("Turnstile siteverify result", {
-    errorCodes: payload["error-codes"],
-    hostname: payload.hostname,
-    success: payload.success,
-  });
 
   return payload.success === true;
 }

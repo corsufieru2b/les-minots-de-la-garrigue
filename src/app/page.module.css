@@ -398,27 +398,57 @@
 
 .cuisineGalleryCard {
   overflow: hidden;
-  padding: var(--space-md);
+  padding: 0;
 }
 
 .cuisineGalleryImage,
 .cuisineGalleryImage :global(img) {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1;
   object-fit: cover;
+  transition: transform var(--duration-normal) var(--easing-standard);
 }
 
 .cuisineGalleryGrid {
-  --grid-min-width: 15rem;
+  --grid-gap: var(--space-sm);
+  --grid-min-width: 6.5rem;
+}
+
+.cuisineLayout {
+  --grid-gap: var(--space-2xl);
+  align-items: start;
+}
+
+.cuisineCopy {
+  max-width: 42rem;
+}
+
+.cuisineGalleryPanel {
+  align-self: start;
+}
+
+.cuisineGalleryCard:hover .cuisineGalleryImage :global(img) {
+  transform: scale(1.03);
+}
+
+@media (min-width: 64rem) {
+  .cuisineLayout {
+    grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+  }
+
+  .cuisineGalleryGrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 
 .masonry {
-  column-count: 1;
+  display: grid;
   column-gap: var(--space-lg);
+  gap: var(--space-lg);
+  grid-template-columns: 1fr;
 }
 
 .masonryItem {
-  break-inside: avoid;
-  margin-bottom: var(--space-lg);
+  min-width: 0;
 }
 
 .galleryCard {
@@ -434,6 +464,29 @@
 
 .galleryCard:hover .galleryImage :global(img) {
   transform: scale(1.03);
+}
+
+@media (min-width: 48rem) {
+  .masonry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .masonry {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cuisineGalleryImage,
+  .cuisineGalleryImage :global(img) {
+    transition-duration: var(--duration-reduce);
+  }
+
+  .cuisineGalleryCard:hover .cuisineGalleryImage :global(img) {
+    transform: none;
+  }
 }
 
 .formGrid {

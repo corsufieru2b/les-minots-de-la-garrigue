@@ -10,15 +10,8 @@ type RateLimitOptions = {
 type UpstashPipelineResult = Array<{ result?: number }>;
 
 export async function checkRateLimit({ identifier, limit, name, windowSeconds }: RateLimitOptions) {
-  // Temporary diagnostic: confirms whether Upstash REST credentials are present at runtime, without logging their value.
-  console.error("Rate limit check", {
-    hasUpstashToken: Boolean(serverEnv.UPSTASH_REDIS_REST_TOKEN),
-    hasUpstashUrl: Boolean(serverEnv.UPSTASH_REDIS_REST_URL),
-    name,
-  });
-
   if (!serverEnv.UPSTASH_REDIS_REST_URL || !serverEnv.UPSTASH_REDIS_REST_TOKEN) {
-    throw new Error("RATE_LIMIT_CONFIG_MISSING");
+    throw new Error("Rate limit configuration is missing.");
   }
 
   const bucket = Math.floor(Date.now() / (windowSeconds * 1000));
@@ -38,11 +31,11 @@ export async function checkRateLimit({ identifier, limit, name, windowSeconds }:
       method: "POST",
     });
   } catch {
-    throw new Error("RATE_LIMIT_NETWORK_ERROR");
+    throw new Error("Rate limit check failed.");
   }
 
   if (!response.ok) {
-    throw new Error(`RATE_LIMIT_HTTP_NOT_OK:${response.status}`);
+    throw new Error("Rate limit check failed.");
   }
 
   const [increment] = (await response.json()) as UpstashPipelineResult;

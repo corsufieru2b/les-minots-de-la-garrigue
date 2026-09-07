@@ -45,6 +45,7 @@ const galleryImages = [
   "/images/galerie/galerie-03.webp.jpeg",
   "/images/galerie/galerie-04.webp.jpeg",
   "/images/galerie/galerie-05.webp.jpeg",
+  "/images/galerie/photo-15.webp",
 ];
 
 type PressArticle = {
@@ -187,9 +188,9 @@ export function StorySection() {
 
 export function CuisineSection({ cuisineImages = [] }: { cuisineImages?: CuisineImage[] }) {
   return (
-    <Section spacing="xl" background="surface">
-      <VStack spacing="xl">
-        <VStack spacing="md" className={styles.sectionHeading}>
+    <Section spacing="xl" background="surfaceAlt">
+      <Grid columns={2} className={styles.cuisineLayout}>
+        <VStack spacing="md" className={styles.cuisineCopy}>
           <Badge tone="info" variant="outline">
             Notre cuisine
           </Badge>
@@ -221,10 +222,10 @@ export function CuisineSection({ cuisineImages = [] }: { cuisineImages?: Cuisine
           </Typography>
         </VStack>
 
-        <VStack spacing="lg">
+        <VStack spacing="lg" className={styles.cuisineGalleryPanel}>
           <Typography variant="h3" as="h2">Quelques-unes de nos créations</Typography>
           {cuisineImages.length > 0 ? (
-            <Grid columns={3} className={styles.cuisineGalleryGrid}>
+            <Grid columns={4} className={styles.cuisineGalleryGrid}>
               {cuisineImages.map((image, index) => (
                 <Card key={image.src} variant="image" className={styles.cuisineGalleryCard}>
                   <AppImage
@@ -232,7 +233,7 @@ export function CuisineSection({ cuisineImages = [] }: { cuisineImages?: Cuisine
                     alt={image.alt}
                     width={1200}
                     height={index % 5 === 0 ? 1500 : 1200}
-                    sizes="(max-width: 47.99rem) 100vw, (max-width: 63.99rem) 50vw, 33vw"
+                    sizes="(max-width: 47.99rem) 50vw, (max-width: 63.99rem) 25vw, 16vw"
                     variant="card"
                     className={styles.cuisineGalleryImage}
                   />
@@ -241,7 +242,7 @@ export function CuisineSection({ cuisineImages = [] }: { cuisineImages?: Cuisine
             </Grid>
           ) : null}
         </VStack>
-      </VStack>
+      </Grid>
     </Section>
   );
 }
