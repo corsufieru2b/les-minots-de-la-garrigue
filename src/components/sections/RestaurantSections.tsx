@@ -286,7 +286,7 @@ export function GallerySection() {
 
 export function ReservationSection() {
   return (
-    <Section spacing="xl" background="surface">
+    <Section spacing="xl" background="surfaceAlt">
       <Grid columns={2} className={styles.formGrid}>
         <Surface variant="outline" className={styles.formPanel}>
           <VStack spacing="lg">
@@ -383,7 +383,7 @@ export function QuoteSection() {
 
 export function ReviewsSection() {
   return (
-    <Section spacing="xl" background="surface">
+    <Section spacing="xl" background="surfaceAlt">
       <VStack spacing="xl">
         <VStack spacing="md" className={styles.sectionHeading}>
           <Badge tone="success" variant="outline">
