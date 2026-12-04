@@ -1,10 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { checkRateLimit } from "@/lib/security/rate-limit";
+import { areBusinessOperationsAllowed } from "@/lib/security/business-operations";
 import { verifyTurnstileToken } from "@/lib/security/turnstile";
 import { sendQuoteRequestEmail } from "@/services/mail/quote-request-mailer";
 
 import { POST } from "./route";
+
+vi.mock("@/lib/security/business-operations", () => ({ areBusinessOperationsAllowed: vi.fn() }));
 
 vi.mock("@/services/mail/quote-request-mailer", () => ({
   sendQuoteRequestEmail: vi.fn(),
@@ -48,8 +51,22 @@ afterEach(() => {
 
 describe("POST /api/quote-request", () => {
   beforeEach(() => {
+    vi.mocked(areBusinessOperationsAllowed).mockReturnValue(true);
     mockedCheckRateLimit.mockResolvedValue({ allowed: true, limit: 5 });
     mockedVerifyTurnstileToken.mockResolvedValue(true);
+  });
+
+  it.each([JSON.stringify(validQuoteRequest), "{", undefined])("blocks unavailable operations before reading the body", async (body) => {
+    vi.mocked(areBusinessOperationsAllowed).mockReturnValue(false);
+    const request = new Request("http://localhost/api/quote-request", { method: "POST", headers: { "Content-Type": "application/json" }, ...(body === undefined ? {} : { body }) });
+    const readBody = vi.spyOn(request, "json");
+    const response = await POST(request);
+    expect(response.status).toBe(503);
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
+    expect(readBody).not.toHaveBeenCalled();
+    expect(mockedCheckRateLimit).not.toHaveBeenCalled();
+    expect(mockedVerifyTurnstileToken).not.toHaveBeenCalled();
+    expect(mockedSendQuoteRequestEmail).not.toHaveBeenCalled();
   });
 
   it("returns HTTP 200 only when Resend confirms delivery with data.id", async () => {

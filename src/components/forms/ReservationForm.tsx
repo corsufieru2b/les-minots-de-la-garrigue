@@ -44,7 +44,7 @@ function parseGuestCount(guests: string) {
   return Number.isInteger(value) && value >= 1 ? value : undefined;
 }
 
-export function ReservationForm() {
+export function ReservationForm({ availability }: { availability: { enabled: boolean; preview: boolean } }) {
   const [values, setValues] = useState<ReservationFormValues>(initialValues);
   const [errors, setErrors] = useState<ReservationRequestErrors>({});
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
@@ -85,7 +85,7 @@ export function ReservationForm() {
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (submitState === "submitting") {
+    if (!availability.enabled || submitState === "submitting") {
       return;
     }
 
@@ -140,11 +140,19 @@ export function ReservationForm() {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
+      {!availability.enabled ? (
+        <p role="status" className={styles.fieldLabel}>
+          {availability.preview
+            ? "Version de présentation : les réservations sont désactivées sur cette prévisualisation."
+            : "Les réservations sont temporairement indisponibles."}
+        </p>
+      ) : null}
       <label className={styles.fieldLabel} htmlFor="resa-name">
         Nom
       </label>
       <input
         id="resa-name"
+        disabled={!availability.enabled}
         name="name"
         className={styles.field}
         autoComplete="name"
@@ -161,6 +169,7 @@ export function ReservationForm() {
       </label>
       <input
         id="resa-phone"
+        disabled={!availability.enabled}
         name="phone"
         type="tel"
         className={styles.field}
@@ -178,6 +187,7 @@ export function ReservationForm() {
       </label>
       <input
         id="resa-email"
+        disabled={!availability.enabled}
         name="email"
         type="email"
         className={styles.field}
@@ -195,6 +205,7 @@ export function ReservationForm() {
       </label>
       <input
         id="resa-guests"
+        disabled={!availability.enabled}
         name="guests"
         type="number"
         min={1}
@@ -214,6 +225,7 @@ export function ReservationForm() {
           </label>
           <input
             id="resa-date"
+            disabled={!availability.enabled}
             name="date"
             type="date"
             className={styles.field}
@@ -235,7 +247,7 @@ export function ReservationForm() {
             name="time"
             className={styles.field}
             required
-            disabled={!values.date || isTimeDisabled}
+            disabled={!availability.enabled || !values.date || isTimeDisabled}
             value={values.time}
             aria-invalid={Boolean(errors.time)}
             aria-describedby={errors.time ? "resa-time-error" : noAvailableTimeMessage ? "resa-time-help" : undefined}
@@ -258,6 +270,7 @@ export function ReservationForm() {
       </label>
       <textarea
         id="resa-message"
+        disabled={!availability.enabled}
         name="message"
         className={styles.fieldArea}
         rows={4}
@@ -276,9 +289,9 @@ export function ReservationForm() {
         </p>
       ) : null}
 
-      <TurnstileWidget />
+      {availability.enabled ? <TurnstileWidget /> : null}
 
-      <Button variant="primary" size="lg" type="submit" loading={submitState === "submitting"}>
+      <Button variant="primary" size="lg" type="submit" loading={submitState === "submitting"} disabled={!availability.enabled}>
         Envoyer
       </Button>
     </form>

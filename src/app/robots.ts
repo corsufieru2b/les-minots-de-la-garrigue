@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: "/api/",
     },
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    ...(process.env.VERCEL_ENV === "preview" ? {} : { sitemap: `${SITE_URL}/sitemap.xml` }),
   };
 }

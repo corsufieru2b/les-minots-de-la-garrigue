@@ -2,18 +2,29 @@ import { NextResponse } from "next/server";
 
 import { hashCancellationToken } from "@/lib/reservation/cancellation-token";
 import { validateReservationCancellationWindow } from "@/lib/reservation/cancellation-rules";
+import { areBusinessOperationsAllowed } from "@/lib/security/business-operations";
 import { getClientIp, isJsonRequest, jsonContentTypeError } from "@/lib/security/http";
-import { checkRateLimit, rateLimitExceededResponseMessage } from "@/lib/security/rate-limit";
 import { validateReservationCancellationRequest } from "@/lib/validation/reservation-cancellation";
-import { sendReservationCancellationEmails } from "@/services/mail/reservation-mailer";
-import {
-  cancelReservationByCancellationTokenHash,
-  findReservationByCancellationTokenHash,
-} from "@/services/reservations/reservation-repository";
 
 const MAX_BODY_BYTES = 2_000;
 
 export async function POST(request: Request) {
+  if (!areBusinessOperationsAllowed(process.env)) {
+    return NextResponse.json(
+      { message: "Ce service est temporairement indisponible." },
+      { status: 503, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
+  const [rateLimitService, mailer, repository] = await Promise.all([
+    import("@/lib/security/rate-limit"),
+    import("@/services/mail/reservation-mailer"),
+    import("@/services/reservations/reservation-repository"),
+  ]);
+  const { checkRateLimit, rateLimitExceededResponseMessage } = rateLimitService;
+  const { sendReservationCancellationEmails } = mailer;
+  const { cancelReservationByCancellationTokenHash, findReservationByCancellationTokenHash } = repository;
+
   if (!isJsonRequest(request)) {
     return jsonContentTypeError();
   }

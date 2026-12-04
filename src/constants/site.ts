@@ -1,13 +1,13 @@
+import { resolveSiteUrl } from "@/lib/site-url";
+
 export const SITE_NAME = "Les Minots de la Garrigue";
 export const SITE_DESCRIPTION =
   "Restaurant à Hyères : cuisine méditerranéenne de saison, produits locaux et circuit court, imaginée par Martin.";
-const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-
-if (!configuredSiteUrl) {
-  throw new Error("NEXT_PUBLIC_SITE_URL is required.");
-}
-
-export const SITE_URL = configuredSiteUrl;
+export const SITE_URL = resolveSiteUrl({
+  VERCEL_ENV: process.env.VERCEL_ENV,
+  VERCEL_URL: process.env.VERCEL_URL,
+  NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+});
 
 // Coordonnées officielles du restaurant, réutilisées pour les metadata et les donnees structurees.
 export const SITE_ADDRESS = {

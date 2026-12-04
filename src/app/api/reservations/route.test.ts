@@ -1,11 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { checkRateLimit } from "@/lib/security/rate-limit";
+import { areBusinessOperationsAllowed } from "@/lib/security/business-operations";
 import { verifyTurnstileToken } from "@/lib/security/turnstile";
 import { sendReservationEmails } from "@/services/mail/reservation-mailer";
 import { createReservation } from "@/services/reservations/reservation-repository";
 
 import { POST } from "./route";
+
+vi.mock("@/lib/security/business-operations", () => ({ areBusinessOperationsAllowed: vi.fn() }));
 
 vi.mock("@/services/reservations/reservation-repository", () => ({
   createReservation: vi.fn(),
@@ -65,6 +68,7 @@ function createRequest(body: unknown, headers: HeadersInit = { "Content-Type": "
 }
 
 beforeEach(() => {
+  vi.mocked(areBusinessOperationsAllowed).mockReturnValue(true);
   vi.useFakeTimers();
   vi.setSystemTime(new Date("2026-09-02T10:00:00.000Z"));
   vi.spyOn(console, "error").mockImplementation(() => undefined);
@@ -79,6 +83,20 @@ afterEach(() => {
 });
 
 describe("POST /api/reservations", () => {
+  it.each([JSON.stringify(validPayload), "{", undefined])("blocks unavailable operations before reading the body", async (body) => {
+    vi.mocked(areBusinessOperationsAllowed).mockReturnValue(false);
+    const request = new Request("http://localhost/api/reservations", { method: "POST", headers: { "Content-Type": "application/json" }, ...(body === undefined ? {} : { body }) });
+    const readBody = vi.spyOn(request, "json");
+    const response = await POST(request);
+    expect(response.status).toBe(503);
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
+    expect(readBody).not.toHaveBeenCalled();
+    expect(mockedCheckRateLimit).not.toHaveBeenCalled();
+    expect(mockedVerifyTurnstileToken).not.toHaveBeenCalled();
+    expect(mockedCreateReservation).not.toHaveBeenCalled();
+    expect(mockedSendReservationEmails).not.toHaveBeenCalled();
+  });
+
   it("creates a valid reservation and returns HTTP 200", async () => {
     mockedCreateReservation.mockResolvedValueOnce(reservationRecord);
     mockedSendReservationEmails.mockResolvedValueOnce(undefined);

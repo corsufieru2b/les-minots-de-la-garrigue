@@ -1,16 +1,31 @@
 import { NextResponse } from "next/server";
 
 import { createCancellationToken } from "@/lib/reservation/cancellation-token";
+import { areBusinessOperationsAllowed } from "@/lib/security/business-operations";
 import { getClientIp, getOptionalStringField, isJsonRequest, jsonContentTypeError, omitFields } from "@/lib/security/http";
-import { checkRateLimit, rateLimitExceededResponseMessage } from "@/lib/security/rate-limit";
-import { turnstileErrorMessage, verifyTurnstileToken } from "@/lib/security/turnstile";
 import { validateReservationRequest } from "@/lib/validation/reservation";
-import { sendReservationEmails } from "@/services/mail/reservation-mailer";
-import { createReservation } from "@/services/reservations/reservation-repository";
 
 const MAX_BODY_BYTES = 20_000;
 
 export async function POST(request: Request) {
+  if (!areBusinessOperationsAllowed(process.env)) {
+    return NextResponse.json(
+      { message: "Ce service est temporairement indisponible." },
+      { status: 503, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
+  const [rateLimitService, turnstileService, mailer, repository] = await Promise.all([
+    import("@/lib/security/rate-limit"),
+    import("@/lib/security/turnstile"),
+    import("@/services/mail/reservation-mailer"),
+    import("@/services/reservations/reservation-repository"),
+  ]);
+  const { checkRateLimit, rateLimitExceededResponseMessage } = rateLimitService;
+  const { turnstileErrorMessage, verifyTurnstileToken } = turnstileService;
+  const { sendReservationEmails } = mailer;
+  const { createReservation } = repository;
+
   if (!isJsonRequest(request)) {
     return jsonContentTypeError();
   }

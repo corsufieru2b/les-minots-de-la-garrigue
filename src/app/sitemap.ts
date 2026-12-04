@@ -16,6 +16,9 @@ const routes = [
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (process.env.VERCEL_ENV === "preview") {
+    return [];
+  }
   const now = new Date();
 
   return routes.map((path) => ({

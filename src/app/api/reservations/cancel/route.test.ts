@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { checkRateLimit } from "@/lib/security/rate-limit";
+import { areBusinessOperationsAllowed } from "@/lib/security/business-operations";
 import { sendReservationCancellationEmails } from "@/services/mail/reservation-mailer";
 import {
   cancelReservationByCancellationTokenHash,
@@ -8,6 +9,8 @@ import {
 } from "@/services/reservations/reservation-repository";
 
 import { POST } from "./route";
+
+vi.mock("@/lib/security/business-operations", () => ({ areBusinessOperationsAllowed: vi.fn() }));
 
 vi.mock("@/services/reservations/reservation-repository", () => ({
   cancelReservationByCancellationTokenHash: vi.fn(),
@@ -58,6 +61,7 @@ function createRequest(body: unknown, headers: HeadersInit = { "Content-Type": "
 }
 
 beforeEach(() => {
+  vi.mocked(areBusinessOperationsAllowed).mockReturnValue(true);
   vi.useFakeTimers();
   vi.setSystemTime(new Date("2026-09-03T17:59:00.000Z"));
   vi.spyOn(console, "error").mockImplementation(() => undefined);
@@ -71,6 +75,20 @@ afterEach(() => {
 });
 
 describe("POST /api/reservations/cancel", () => {
+  it.each([JSON.stringify({ token }), "{", undefined])("blocks unavailable operations before reading the body", async (body) => {
+    vi.mocked(areBusinessOperationsAllowed).mockReturnValue(false);
+    const request = new Request("http://localhost/api/reservations/cancel", { method: "POST", headers: { "Content-Type": "application/json" }, ...(body === undefined ? {} : { body }) });
+    const readBody = vi.spyOn(request, "json");
+    const response = await POST(request);
+    expect(response.status).toBe(503);
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
+    expect(readBody).not.toHaveBeenCalled();
+    expect(mockedCheckRateLimit).not.toHaveBeenCalled();
+    expect(mockedFindReservation).not.toHaveBeenCalled();
+    expect(mockedCancelReservation).not.toHaveBeenCalled();
+    expect(mockedSendCancellationEmails).not.toHaveBeenCalled();
+  });
+
   it("cancels a reservation with a valid token and more than 24 hours notice", async () => {
     mockedFindReservation.mockResolvedValueOnce(confirmedReservation);
     mockedCancelReservation.mockResolvedValueOnce(cancelledReservation);

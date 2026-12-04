@@ -1,0 +1,124 @@
+.experience {
+  width: 100%;
+}
+
+.frame,
+.preview {
+  aspect-ratio: 16 / 9;
+  border: 0;
+  display: block;
+  height: clamp(20rem, 56.25vw, 45rem);
+  width: 100%;
+}
+
+.preview {
+  background: var(--color-surface-alt);
+  overflow: hidden;
+  position: relative;
+}
+
+.previewImage {
+  object-fit: cover;
+  object-position: 58% 60%;
+}
+
+.notice {
+  margin: 0 auto;
+  max-width: 62rem;
+  padding: var(--space-xl) var(--space-lg) 0;
+  text-align: center;
+}
+
+.description,
+.status {
+  margin: 0 auto;
+  max-width: 58rem;
+}
+
+.description {
+  color: var(--color-text-secondary);
+  font-size: var(--type-body);
+}
+
+.status {
+  color: var(--color-text-primary);
+  font-size: var(--type-small);
+  margin-top: var(--space-sm);
+}
+
+.controls {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  justify-content: center;
+  margin-top: var(--space-lg);
+}
+
+.secondaryButton {
+  align-items: center;
+  border: var(--component-border-width) solid var(--color-mediterranean-blue);
+  border-radius: var(--component-button-radius);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  justify-content: center;
+  min-height: calc(var(--space-3xl) + var(--space-sm));
+  padding: var(--space-md) var(--space-xl);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard),
+    box-shadow var(--duration-fast) var(--easing-standard);
+}
+
+.secondaryButton {
+  background: var(--color-white);
+  color: var(--color-mediterranean-blue);
+}
+
+.secondaryButton:hover {
+  background: var(--color-surface-alt);
+}
+
+.secondaryButton:focus-visible,
+.textButton:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.textButton {
+  background: transparent;
+  border: 0;
+  color: var(--color-mediterranean-blue);
+  cursor: pointer;
+  font: inherit;
+  padding: var(--space-sm);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.policyLink {
+  color: var(--color-mediterranean-blue);
+  font-weight: var(--font-weight-medium);
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 38rem) {
+  .frame,
+  .preview {
+    height: clamp(20rem, 100vw, 30rem);
+  }
+
+  .controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .secondaryButton {
+    transition-duration: var(--duration-reduce);
+  }
+}

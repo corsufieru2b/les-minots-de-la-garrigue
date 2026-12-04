@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 
 import { QuoteSection } from "@/components/sections";
 import { SitePageShell } from "@/components/site";
 import { buildPageMetadata } from "@/lib/page-metadata";
+import { getBusinessOperationsAvailability } from "@/lib/security/business-operations";
 
 export const metadata: Metadata = buildPageMetadata(
   "Traiteur",
@@ -10,10 +12,12 @@ export const metadata: Metadata = buildPageMetadata(
   "/traiteur",
 );
 
-export default function QuotePage() {
+export default async function QuotePage() {
+  await connection();
+  const availability = getBusinessOperationsAvailability(process.env);
   return (
     <SitePageShell>
-      <QuoteSection />
+      <QuoteSection availability={availability} />
     </SitePageShell>
   );
 }

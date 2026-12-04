@@ -1,0 +1,56 @@
+.accept,
+.refuse {
+  align-items: center;
+  background: var(--color-mediterranean-blue);
+  border: var(--component-border-width) solid var(--color-mediterranean-blue);
+  border-radius: var(--component-button-radius);
+  color: var(--color-white);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--font-family-primary);
+  font-size: var(--type-body);
+  font-weight: var(--font-weight-medium);
+  justify-content: center;
+  line-height: var(--line-height-normal);
+  min-height: calc(var(--space-4xl) + var(--space-md));
+  padding: var(--space-md) var(--space-xl);
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard),
+    box-shadow var(--duration-fast) var(--easing-standard),
+    transform var(--duration-fast) var(--easing-standard);
+  width: 17rem;
+}
+
+.accept:hover,
+.refuse:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.accept:active,
+.refuse:active {
+  transform: scale(0.99);
+}
+
+.accept:focus-visible,
+.refuse:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+@media (max-width: 38rem) {
+  .accept,
+  .refuse {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accept,
+  .refuse {
+    transition-duration: var(--duration-reduce);
+  }
+}

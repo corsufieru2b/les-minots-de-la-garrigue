@@ -1,0 +1,22 @@
+.control {
+  border-top: var(--component-border-width) solid var(--color-border);
+  padding-top: var(--space-lg);
+}
+
+.status {
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+@media (max-width: 38rem) {
+  .actions {
+    flex-direction: column;
+  }
+}

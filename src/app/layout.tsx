@@ -22,6 +22,7 @@ const serif = Cormorant_Garamond({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  ...(process.env.VERCEL_ENV === "preview" ? { robots: { index: false, follow: false } } : {}),
   title: {
     default: SITE_NAME,
     template: `%s | ${SITE_NAME}`,

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { HeroSection } from "@/components/sections";
+import { MatterportSection } from "@/components/sections/MatterportSection";
 import { SitePageShell } from "@/components/site";
 import { buildPageMetadata } from "@/lib/page-metadata";
 
@@ -17,6 +18,7 @@ export default function HomePage() {
       <link rel="preload" as="image" href="/images/hero/Hero-01.webp.jpeg" fetchPriority="high" />
       <SitePageShell>
         <HeroSection />
+        <MatterportSection />
       </SitePageShell>
     </>
   );

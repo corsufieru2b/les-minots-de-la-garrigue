@@ -22,7 +22,7 @@ const initialValues: QuoteRequestInput = {
   description: "",
 };
 
-export function QuoteRequestForm() {
+export function QuoteRequestForm({ availability }: { availability: { enabled: boolean; preview: boolean } }) {
   const [values, setValues] = useState<QuoteRequestInput>(initialValues);
   const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<QuoteRequestErrors>({});
@@ -36,6 +36,10 @@ export function QuoteRequestForm() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    if (!availability.enabled) {
+      return;
+    }
 
     const validation = validateQuoteRequest(values);
 
@@ -81,11 +85,19 @@ export function QuoteRequestForm() {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
+      {!availability.enabled ? (
+        <p role="status" className={styles.fieldLabel}>
+          {availability.preview
+            ? "Version de présentation : les demandes Traiteur sont désactivées sur cette prévisualisation."
+            : "Les demandes Traiteur sont temporairement indisponibles."}
+        </p>
+      ) : null}
       {/* Honeypot: hidden from real visitors and assistive tech, only bots fill it in. */}
       <div aria-hidden="true" style={{ height: 0, left: "-9999px", overflow: "hidden", position: "absolute", width: 0 }}>
         <label htmlFor="quote-website">Ne pas remplir ce champ</label>
         <input
           id="quote-website"
+          disabled={!availability.enabled}
           name="website"
           tabIndex={-1}
           autoComplete="off"
@@ -99,6 +111,7 @@ export function QuoteRequestForm() {
       </label>
       <input
         id="quote-name"
+        disabled={!availability.enabled}
         name="name"
         className={styles.field}
         autoComplete="name"
@@ -115,6 +128,7 @@ export function QuoteRequestForm() {
       </label>
       <input
         id="quote-company"
+        disabled={!availability.enabled}
         name="company"
         className={styles.field}
         autoComplete="organization"
@@ -127,6 +141,7 @@ export function QuoteRequestForm() {
       </label>
       <input
         id="quote-phone"
+        disabled={!availability.enabled}
         name="phone"
         type="tel"
         className={styles.field}
@@ -144,6 +159,7 @@ export function QuoteRequestForm() {
       </label>
       <input
         id="quote-email"
+        disabled={!availability.enabled}
         name="email"
         type="email"
         className={styles.field}
@@ -161,6 +177,7 @@ export function QuoteRequestForm() {
       </label>
       <textarea
         id="quote-description"
+        disabled={!availability.enabled}
         name="description"
         className={styles.fieldArea}
         rows={5}
@@ -183,9 +200,9 @@ export function QuoteRequestForm() {
         </p>
       ) : null}
 
-      <TurnstileWidget />
+      {availability.enabled ? <TurnstileWidget /> : null}
 
-      <Button variant="secondary" size="lg" type="submit" loading={submitState === "submitting"}>
+      <Button variant="secondary" size="lg" type="submit" loading={submitState === "submitting"} disabled={!availability.enabled}>
         Demander un devis
       </Button>
     </form>

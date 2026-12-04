@@ -284,7 +284,7 @@ export function GallerySection() {
   );
 }
 
-export function ReservationSection() {
+export function ReservationSection({ availability }: { availability: { enabled: boolean; preview: boolean } }) {
   return (
     <Section spacing="xl" background="surfaceAlt">
       <Grid columns={2} className={styles.formGrid}>
@@ -295,7 +295,7 @@ export function ReservationSection() {
               Votre demande est transmise directement au restaurant. Le site n&apos;affiche pas de
               systeme d&apos;acceptation ou de refus en ligne.
             </Typography>
-            <ReservationForm />
+            <ReservationForm availability={availability} />
           </VStack>
         </Surface>
 
@@ -322,7 +322,7 @@ export function ReservationSection() {
   );
 }
 
-export function QuoteSection() {
+export function QuoteSection({ availability }: { availability: { enabled: boolean; preview: boolean } }) {
   return (
     <Section spacing="xl" background="background">
       <Grid columns={2} className={styles.formGrid}>
@@ -342,7 +342,7 @@ export function QuoteSection() {
             <Typography variant="small" tone="secondary">
               Un événement, une envie, un projet ? Parlons-en.
             </Typography>
-            <QuoteRequestForm />
+            <QuoteRequestForm availability={availability} />
           </VStack>
         </Surface>
 

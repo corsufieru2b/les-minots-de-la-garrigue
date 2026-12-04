@@ -1,15 +1,29 @@
 import { NextResponse } from "next/server";
 
+import { areBusinessOperationsAllowed } from "@/lib/security/business-operations";
 import { getClientIp, getOptionalStringField, isJsonRequest, jsonContentTypeError, omitFields } from "@/lib/security/http";
-import { checkRateLimit, rateLimitExceededResponseMessage } from "@/lib/security/rate-limit";
-import { turnstileErrorMessage, verifyTurnstileToken } from "@/lib/security/turnstile";
 import { validateQuoteRequest } from "@/lib/validation/quote-request";
-import { sendQuoteRequestEmail } from "@/services/mail/quote-request-mailer";
 
 // Defense in depth on top of Vercel's own platform-level request size limit.
 const MAX_BODY_BYTES = 20_000;
 
 export async function POST(request: Request) {
+  if (!areBusinessOperationsAllowed(process.env)) {
+    return NextResponse.json(
+      { message: "Ce service est temporairement indisponible." },
+      { status: 503, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
+  const [rateLimitService, turnstileService, mailer] = await Promise.all([
+    import("@/lib/security/rate-limit"),
+    import("@/lib/security/turnstile"),
+    import("@/services/mail/quote-request-mailer"),
+  ]);
+  const { checkRateLimit, rateLimitExceededResponseMessage } = rateLimitService;
+  const { turnstileErrorMessage, verifyTurnstileToken } = turnstileService;
+  const { sendQuoteRequestEmail } = mailer;
+
   if (!isJsonRequest(request)) {
     return jsonContentTypeError();
   }
