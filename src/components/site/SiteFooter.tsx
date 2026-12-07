@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CalendarDays } from "lucide-react";
 
+import { PrivacyPreferencesTrigger } from "@/components/consent/PrivacyPreferencesTrigger";
 import { Container, Divider, Grid, HStack, IconWrapper, Typography, VStack } from "@/components/ui";
 
 import { siteNavItems } from "./navigation";
@@ -57,6 +58,7 @@ export function SiteFooter() {
                 Politique de confidentialite
               </Typography>
             </Link>
+            <PrivacyPreferencesTrigger className={styles.footerLink} />
           </VStack>
         </Grid>
 

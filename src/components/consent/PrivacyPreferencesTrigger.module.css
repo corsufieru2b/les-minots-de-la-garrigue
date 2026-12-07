@@ -1,0 +1,27 @@
+.trigger {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.trigger:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+:global(footer) .trigger,
+:global(footer) .trigger:hover,
+:global(footer) .trigger:focus-visible {
+  color: #0a0a0a;
+}
+
+:global(footer) .trigger,
+:global(footer) .trigger:hover,
+:global(footer) .trigger:focus-visible {
+  color: #0a0a0a;
+}

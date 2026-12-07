@@ -1,0 +1,87 @@
+.dialog {
+  background: var(--color-surface);
+  border: var(--component-border-width) solid var(--color-border);
+  border-radius: var(--component-card-radius);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-text-primary);
+  margin: auto;
+  max-height: min(90dvh, 54rem);
+  max-width: 46rem;
+  overflow: auto;
+  padding: 0;
+  width: calc(100% - 2rem);
+}
+
+.dialog::backdrop {
+  background: rgb(19 28 27 / 62%);
+}
+
+.content {
+  padding: clamp(var(--space-lg), 5vw, var(--space-3xl));
+}
+
+.heading {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--space-md);
+  justify-content: space-between;
+}
+
+.title {
+  font-family: var(--font-family-secondary);
+  font-size: var(--type-h2);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  margin: 0;
+}
+
+.title:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.closeButton {
+  align-items: center;
+  background: transparent;
+  border: var(--component-border-width) solid var(--color-border);
+  border-radius: var(--component-button-radius);
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  flex: 0 0 2.75rem;
+  height: 2.75rem;
+  justify-content: center;
+  padding: 0;
+}
+
+.closeButton:focus-visible,
+.policyLink:focus-visible,
+.trigger:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.introduction {
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  margin: var(--space-lg) 0;
+  max-width: 68ch;
+}
+
+.policyLink {
+  color: var(--color-mediterranean-blue);
+  display: inline-block;
+  margin-top: var(--space-lg);
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 38rem) {
+  .dialog {
+    max-height: 92dvh;
+    width: calc(100% - 1rem);
+  }
+
+  .content {
+    padding: var(--space-lg);
+  }
+}

@@ -55,50 +55,6 @@
   margin-top: var(--space-lg);
 }
 
-.secondaryButton {
-  align-items: center;
-  border: var(--component-border-width) solid var(--color-mediterranean-blue);
-  border-radius: var(--component-button-radius);
-  cursor: pointer;
-  display: inline-flex;
-  font: inherit;
-  font-weight: var(--font-weight-medium);
-  justify-content: center;
-  min-height: calc(var(--space-3xl) + var(--space-sm));
-  padding: var(--space-md) var(--space-xl);
-  text-decoration: none;
-  transition:
-    background-color var(--duration-fast) var(--easing-standard),
-    color var(--duration-fast) var(--easing-standard),
-    box-shadow var(--duration-fast) var(--easing-standard);
-}
-
-.secondaryButton {
-  background: var(--color-white);
-  color: var(--color-mediterranean-blue);
-}
-
-.secondaryButton:hover {
-  background: var(--color-surface-alt);
-}
-
-.secondaryButton:focus-visible,
-.textButton:focus-visible {
-  outline: var(--focus-ring-width) solid var(--focus-ring-color);
-  outline-offset: var(--focus-ring-offset);
-}
-
-.textButton {
-  background: transparent;
-  border: 0;
-  color: var(--color-mediterranean-blue);
-  cursor: pointer;
-  font: inherit;
-  padding: var(--space-sm);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
 .policyLink {
   color: var(--color-mediterranean-blue);
   font-weight: var(--font-weight-medium);
@@ -118,7 +74,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .secondaryButton {
+  .controls > * {
     transition-duration: var(--duration-reduce);
   }
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { MatterportPreferenceControl } from "@/components/consent/MatterportPreferenceControl";
+import { PrivacyPreferencesTrigger } from "@/components/consent/PrivacyPreferencesTrigger";
 import { Container, Section, Surface, Typography, VStack } from "@/components/ui";
 import { SitePageShell } from "@/components/site";
 import { buildPageMetadata } from "@/lib/page-metadata";
@@ -171,11 +171,14 @@ export default function PrivacyPolicyPage() {
                 </Typography>
                 <Typography variant="body" tone="secondary">
                   Votre choix est mémorisé sur cet appareil pendant six mois. Vous pouvez le
-                  modifier ou retirer votre consentement avec les commandes ci-dessous ou depuis la
-                  page d&apos;accueil. Le retrait ferme la visite et bloque ses prochains
-                  chargements, mais ne peut pas effacer les données déjà transmises à Matterport. Si
-                  le stockage local est indisponible, le choix n&apos;est conservé qu&apos;en
-                  mémoire jusqu&apos;au rechargement ou à la fermeture de la page.
+                  modifier ou retirer votre consentement depuis « Préférences de confidentialité »
+                  dans le pied de page ou avec la commande ci-dessous. Le retrait ferme la visite et
+                  bloque ses prochains chargements, mais ne peut pas effacer les données déjà
+                  transmises à Matterport. Si le stockage local ne permet pas de mémoriser le
+                  retrait, la visite reste fermée dans l&apos;onglet courant; un choix enregistré
+                  antérieurement peut toutefois s&apos;appliquer après fermeture ou rechargement.
+                  Une acceptation ou un refus non mémorisé ne reste valable que dans l&apos;onglet
+                  courant.
                 </Typography>
                 <Typography variant="body" tone="secondary">
                   Selon les informations opérationnelles communiquées par Immersia 360 le 3 décembre
@@ -219,7 +222,7 @@ export default function PrivacyPolicyPage() {
                   LEOMAR, consultez la rubrique « Droits des utilisateurs » ci-dessus ou contactez
                   leomar.hyeres@gmail.com.
                 </Typography>
-                <MatterportPreferenceControl />
+                <PrivacyPreferencesTrigger />
               </VStack>
 
               <VStack spacing="sm">
