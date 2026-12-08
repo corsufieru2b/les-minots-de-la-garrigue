@@ -80,12 +80,13 @@ export function MatterportConsent() {
           ) : (
             <>
               <p className={styles.description}>
-                Cette visite est fournie par Matterport. Si vous l&apos;affichez, votre navigateur
-                se connecte à Matterport et lui transmet des données techniques, notamment votre
-                adresse IP et des informations sur votre navigateur et votre appareil. Matterport
-                indique aussi utiliser un stockage local et mesurer certaines interactions avec le
-                lecteur. Votre choix est mémorisé sur cet appareil pendant six mois. Détails dans
-                notre{" "}
+                Explorez notre restaurant comme si vous y étiez.
+                <br />
+                Cette visite utilise Matterport, un service externe qui traite des données
+                techniques et utilise des traceurs pour son fonctionnement et ses statistiques
+                d&apos;utilisation.
+                <br />
+                Votre choix est mémorisé six mois et reste modifiable à tout moment. Consultez notre{" "}
                 <Link className={styles.policyLink} href="/politique-de-confidentialite">
                   politique de confidentialité
                 </Link>
@@ -115,7 +116,7 @@ export function MatterportConsent() {
                     consentStore.choose("accepted");
                   }}
                 >
-                  Accepter et afficher la visite
+                  Autoriser et découvrir la visite
                 </button>
                 <button
                   className={choiceButtonStyles.refuse}
@@ -125,7 +126,7 @@ export function MatterportConsent() {
                     consentStore.choose("refused");
                   }}
                 >
-                  Refuser la visite
+                  Continuer sans la visite
                 </button>
               </div>
             </>
@@ -150,5 +151,5 @@ function getRefusalMessage(consent: ConsentSnapshot) {
     return "Votre refus est appliqué dans cet onglet, mais n’a pas pu être mémorisé. Un choix antérieur enregistré peut s’appliquer après fermeture ou rechargement.";
   }
 
-  return "Votre refus est enregistré. Aucun contenu Matterport n’est chargé.";
+  return "Vous pouvez découvrir la visite à tout moment. Matterport reste désactivé.";
 }
