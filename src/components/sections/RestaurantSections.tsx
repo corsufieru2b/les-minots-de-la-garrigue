@@ -2,12 +2,7 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import {
-  Clock3,
-  Mail,
-  MapPin,
-  Phone,
-} from "lucide-react";
+import { Clock3, Mail, MapPin, Phone } from "lucide-react";
 
 import {
   AppImage,
@@ -31,6 +26,7 @@ import {
 import srOnlyStyles from "@/components/ui/utilities/Utilities.module.css";
 import { QuoteRequestForm } from "@/components/forms/QuoteRequestForm";
 import { ReservationForm } from "@/components/forms/ReservationForm";
+import { GoogleMapsConsentMap } from "./GoogleMapsConsentMap";
 
 import styles from "@/app/page.module.css";
 
@@ -64,8 +60,6 @@ const CONTACT_PHONE_DISPLAY = "04 23 14 32 61";
 const CONTACT_PHONE_HREF = "tel:+33423143261";
 const CONTACT_EMAIL = "leomar.hyeres@gmail.com";
 const GOOGLE_MAPS_SHARE_URL = "https://maps.app.goo.gl/pH4f7RoDEQJrEuER7?g_st=ic";
-const GOOGLE_MAPS_EMBED_SRC =
-  "https://www.google.com/maps?q=37+Av.+Alphonse+Denis,+83400+Hy%C3%A8res&output=embed";
 
 const restaurantHours = [
   { day: "Lundi", time: "Fermé" },
@@ -155,15 +149,15 @@ export function StorySection() {
               notre terre, à la mer et à la nature.
             </Typography>
             <Typography variant="body" tone="secondary">
-              Petits-fils de maraîcher et fils de pêcheur amateur, nous avons grandi au rythme
-              des grandes tablées sous les oliviers, des légumes du jardin et du poisson rapporté
-              par notre père.
+              Petits-fils de maraîcher et fils de pêcheur amateur, nous avons grandi au rythme des
+              grandes tablées sous les oliviers, des légumes du jardin et du poisson rapporté par
+              notre père.
             </Typography>
             <Typography variant="body" tone="secondary">
               Au restaurant Les Minots de la Garrigue, nous souhaitons partager cette histoire et
-              notre passion pour les bons moments autour d&apos;une table. Dans l&apos;assiette comme dans
-              le verre, nous mettons à l&apos;honneur, au fil des saisons, les produits et les
-              savoir-faire qui font la richesse de notre terroir.
+              notre passion pour les bons moments autour d&apos;une table. Dans l&apos;assiette
+              comme dans le verre, nous mettons à l&apos;honneur, au fil des saisons, les produits
+              et les savoir-faire qui font la richesse de notre terroir.
             </Typography>
           </VStack>
         </Reveal>
@@ -194,17 +188,19 @@ export function CuisineSection({ cuisineImages = [] }: { cuisineImages?: Cuisine
           <Badge tone="info" variant="outline">
             Notre cuisine
           </Badge>
-          <Typography variant="h2" as="h1">Une cuisine maison inspiree de la Mediterranee</Typography>
+          <Typography variant="h2" as="h1">
+            Une cuisine maison inspiree de la Mediterranee
+          </Typography>
           <Typography variant="body" tone="secondary">
             En cuisine, Martin défend une idée simple : partir du produit avant de penser à
             l&apos;assiette.
           </Typography>
           <Typography variant="body" tone="secondary">
             Nous privilégions les producteurs d&apos;Hyères et des alentours, en travaillant au
-            maximum en circuit court, avec le moins d&apos;intermédiaires possible. Une façon de mieux
-            connaître celles et ceux qui font nos produits, de privilégier une rémunération juste
-            et de créer un véritable lien entre le producteur, la cuisine et ceux qui passent à
-            table.
+            maximum en circuit court, avec le moins d&apos;intermédiaires possible. Une façon de
+            mieux connaître celles et ceux qui font nos produits, de privilégier une rémunération
+            juste et de créer un véritable lien entre le producteur, la cuisine et ceux qui passent
+            à table.
           </Typography>
           <Typography variant="body" tone="secondary">
             Légumes, poissons, viandes ou produits de saison : nous travaillons avant tout des
@@ -212,8 +208,8 @@ export function CuisineSection({ cuisineImages = [] }: { cuisineImages?: Cuisine
             saisonnalité.
           </Typography>
           <Typography variant="body" tone="secondary">
-            Pour Martin, un bon produit n&apos;a pas besoin d&apos;être dénaturé. Quand le goût est là,
-            la simplicité reste souvent la meilleure façon de le raconter.
+            Pour Martin, un bon produit n&apos;a pas besoin d&apos;être dénaturé. Quand le goût est
+            là, la simplicité reste souvent la meilleure façon de le raconter.
           </Typography>
           <Typography variant="body" tone="secondary">
             Notre carte évolue donc au fil des saisons, environ tous les deux mois, en fonction de
@@ -223,7 +219,9 @@ export function CuisineSection({ cuisineImages = [] }: { cuisineImages?: Cuisine
         </VStack>
 
         <VStack spacing="lg" className={styles.cuisineGalleryPanel}>
-          <Typography variant="h3" as="h2">Quelques-unes de nos créations</Typography>
+          <Typography variant="h3" as="h2">
+            Quelques-unes de nos créations
+          </Typography>
           {cuisineImages.length > 0 ? (
             <Grid columns={4} className={styles.cuisineGalleryGrid}>
               {cuisineImages.map((image, index) => (
@@ -255,7 +253,9 @@ export function GallerySection() {
           <Badge tone="neutral" variant="outline">
             Galerie
           </Badge>
-          <Typography variant="h2" as="h1">L&apos;atmosphere du lieu, capturee dans ses moindres details</Typography>
+          <Typography variant="h2" as="h1">
+            L&apos;atmosphere du lieu, capturee dans ses moindres details
+          </Typography>
           <Typography variant="body" tone="secondary">
             Ces photos presentent l&apos;ambiance du restaurant, la terrasse et quelques creations
             culinaires servies selon la saison.
@@ -284,13 +284,19 @@ export function GallerySection() {
   );
 }
 
-export function ReservationSection({ availability }: { availability: { enabled: boolean; preview: boolean } }) {
+export function ReservationSection({
+  availability,
+}: {
+  availability: { enabled: boolean; preview: boolean };
+}) {
   return (
     <Section spacing="xl" background="surfaceAlt">
       <Grid columns={2} className={styles.formGrid}>
         <Surface variant="outline" className={styles.formPanel}>
           <VStack spacing="lg">
-            <Typography variant="h3" as="h1">Reservation</Typography>
+            <Typography variant="h3" as="h1">
+              Reservation
+            </Typography>
             <Typography variant="small" tone="secondary">
               Votre demande est transmise directement au restaurant. Le site n&apos;affiche pas de
               systeme d&apos;acceptation ou de refus en ligne.
@@ -301,10 +307,12 @@ export function ReservationSection({ availability }: { availability: { enabled: 
 
         <Surface variant="filled" className={styles.formAside}>
           <VStack spacing="lg">
-            <Typography variant="h3" as="h2">Un accueil attentif, des options sur mesure</Typography>
+            <Typography variant="h3" as="h2">
+              Un accueil attentif, des options sur mesure
+            </Typography>
             <Typography variant="body" tone="secondary">
-              Indiquez vos contraintes alimentaires, le nombre de convives et vos preferences.
-              Notre equipe prepare chaque accueil avec soin.
+              Indiquez vos contraintes alimentaires, le nombre de convives et vos preferences. Notre
+              equipe prepare chaque accueil avec soin.
             </Typography>
             <AppImage
               src="/images/restaurant/terrasse-02.webp.jpeg"
@@ -322,7 +330,11 @@ export function ReservationSection({ availability }: { availability: { enabled: 
   );
 }
 
-export function QuoteSection({ availability }: { availability: { enabled: boolean; preview: boolean } }) {
+export function QuoteSection({
+  availability,
+}: {
+  availability: { enabled: boolean; preview: boolean };
+}) {
   return (
     <Section spacing="xl" background="background">
       <Grid columns={2} className={styles.formGrid}>
@@ -331,13 +343,16 @@ export function QuoteSection({ availability }: { availability: { enabled: boolea
             <Badge tone="neutral" variant="soft">
               Traiteur
             </Badge>
-            <Typography variant="h3" as="h1">Les Minots s&apos;invitent chez vous</Typography>
-            <Typography variant="small" tone="secondary">
-              Mariage, baptême, anniversaire, dîner privé ou chef à domicile : nous imaginons
-              avec vous des prestations sur mesure, au restaurant comme en extérieur.
+            <Typography variant="h3" as="h1">
+              Les Minots s&apos;invitent chez vous
             </Typography>
             <Typography variant="small" tone="secondary">
-              Le restaurant peut également être privatisé tous les jours de la semaine, y compris les jours de fermeture.
+              Mariage, baptême, anniversaire, dîner privé ou chef à domicile : nous imaginons avec
+              vous des prestations sur mesure, au restaurant comme en extérieur.
+            </Typography>
+            <Typography variant="small" tone="secondary">
+              Le restaurant peut également être privatisé tous les jours de la semaine, y compris
+              les jours de fermeture.
             </Typography>
             <Typography variant="small" tone="secondary">
               Un événement, une envie, un projet ? Parlons-en.
@@ -348,7 +363,9 @@ export function QuoteSection({ availability }: { availability: { enabled: boolea
 
         <Card variant="section" className={styles.quoteTips}>
           <VStack spacing="md">
-            <Typography variant="h4" as="h2">Informations utiles pour votre demande</Typography>
+            <Typography variant="h4" as="h2">
+              Informations utiles pour votre demande
+            </Typography>
             <Typography variant="small" tone="secondary">
               Date souhaitee, nombre de convives, type de repas, attentes particulieres et
               organisation souhaitee.
@@ -389,7 +406,9 @@ export function ReviewsSection() {
           <Badge tone="success" variant="outline">
             Presse & distinctions
           </Badge>
-          <Typography variant="h2" as="h1">Ils parlent de nous</Typography>
+          <Typography variant="h2" as="h1">
+            Ils parlent de nous
+          </Typography>
           <Typography variant="body" tone="secondary">
             Découvrez les articles et distinctions qui mettent en lumière Les Minots de la Garrigue.
           </Typography>
@@ -397,7 +416,11 @@ export function ReviewsSection() {
 
         <Grid columns={3} className={styles.pressGrid}>
           {pressArticles.map((article, index) => (
-            <Card key={`${article.media}-${index}`} variant="interactive" className={styles.pressCard}>
+            <Card
+              key={`${article.media}-${index}`}
+              variant="interactive"
+              className={styles.pressCard}
+            >
               <VStack spacing="md" className={styles.pressCardInner}>
                 <div className={styles.pressMediaMark}>
                   <div
@@ -424,7 +447,9 @@ export function ReviewsSection() {
                   <Typography variant="caption" tone="secondary" className={styles.pressMediaName}>
                     {article.media}
                   </Typography>
-                  <Typography variant="h4" as="h3">{article.title}</Typography>
+                  <Typography variant="h4" as="h3">
+                    {article.title}
+                  </Typography>
                 </VStack>
 
                 <Typography variant="body" tone="secondary" className={styles.pressExcerpt}>
@@ -457,7 +482,9 @@ export function ContactSection() {
     <Section spacing="xl" background="background">
       <Grid columns={2} className={styles.contactGrid}>
         <VStack spacing="lg">
-          <Typography variant="h2" as="h1">Contact</Typography>
+          <Typography variant="h2" as="h1">
+            Contact
+          </Typography>
           <Typography variant="body" tone="secondary">
             Retrouvez toutes nos coordonnees pour nous rendre visite ou nous contacter directement.
           </Typography>
@@ -508,7 +535,10 @@ export function ContactSection() {
                 {restaurantHours.map((entry) => (
                   <Flex key={entry.day} justify="between" gap="md" className={styles.hoursRow}>
                     <Typography variant="body">{entry.day}</Typography>
-                    <Typography variant="body" tone={entry.time === "Fermé" ? "secondary" : "primary"}>
+                    <Typography
+                      variant="body"
+                      tone={entry.time === "Fermé" ? "secondary" : "primary"}
+                    >
                       {entry.time}
                     </Typography>
                   </Flex>
@@ -518,27 +548,8 @@ export function ContactSection() {
           </VStack>
         </VStack>
 
-        <Surface variant="outline" className={styles.mapPlaceholder}>
-          <iframe
-            src={GOOGLE_MAPS_EMBED_SRC}
-            title="Localisation Les Minots de la Garrigue sur Google Maps"
-            className={styles.mapFrame}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-          <a
-            href={GOOGLE_MAPS_SHARE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.mapButtonLink}
-          >
-            <Button variant="secondary" size="sm">
-              Voir sur Google Maps
-            </Button>
-          </a>
-        </Surface>
+        <GoogleMapsConsentMap />
       </Grid>
     </Section>
   );
 }
-

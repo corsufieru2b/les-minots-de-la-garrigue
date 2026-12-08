@@ -546,4 +546,10 @@ function createBrowserEnvironment(): ConsentStoreEnvironment {
   };
 }
 
-export const consentStore = createConsentStore("matterport", createBrowserEnvironment());
+/** Creates an independent browser consent store that shares the versioned storage envelope. */
+export function createBrowserConsentStore(serviceId: ConsentServiceId) {
+  return createConsentStore(serviceId, createBrowserEnvironment());
+}
+
+export const consentStore = createBrowserConsentStore("matterport");
+export const googleMapsConsentStore = createBrowserConsentStore("googleMaps");

@@ -12,6 +12,11 @@ export const consentServices = {
     label: "Visite virtuelle Matterport",
     retentionMonths: 6,
   },
+  googleMaps: {
+    informationVersion: "2026-12-08-v1",
+    label: "Carte Google Maps",
+    retentionMonths: 6,
+  },
 } as const satisfies Record<string, ConsentServiceDefinition>;
 
 export type ConsentServiceId = keyof typeof consentServices;

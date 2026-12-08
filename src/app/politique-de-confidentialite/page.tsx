@@ -130,13 +130,51 @@ export default function PrivacyPolicyPage() {
                 </Typography>
                 <Typography variant="body" tone="secondary">
                   Le site ne met pas en place de solution d&apos;analytics, de pixel publicitaire ou
-                  de prospection marketing. Il utilise le stockage local du navigateur uniquement
-                  pour mémoriser le choix relatif à la visite Matterport, sans l&apos;utiliser pour
-                  suivre les visiteurs. Google Maps est intégré sur la page Contact et Cloudflare
-                  Turnstile peut être chargé sur les formulaires ; ces services tiers peuvent
-                  utiliser des mécanismes techniques nécessaires à leur fonctionnement et appliquent
-                  leurs propres politiques.
+                  de prospection marketing. Le stockage local du navigateur mémorise séparément vos
+                  choix pour Matterport et Google Maps pendant six mois; il n&apos;est pas utilisé
+                  pour suivre les visiteurs. La carte intégrée Google Maps sur la page Contact
+                  n&apos;est chargée qu&apos;après votre autorisation. Un lien distinct permet
+                  d&apos;ouvrir volontairement Google Maps. Cloudflare Turnstile peut être chargé
+                  sur les formulaires ; ces services tiers appliquent leurs propres politiques.
                 </Typography>
+              </VStack>
+
+              <VStack spacing="sm">
+                <Typography variant="h3" as="h2">
+                  Carte Google Maps
+                </Typography>
+                <Typography variant="body" tone="secondary">
+                  La carte intégrée est désactivée tant que vous ne l&apos;avez pas autorisée. Après
+                  votre choix, le navigateur se connecte à Google pour afficher la carte. Les
+                  conditions de Google Maps Platform indiquent que les services Maps peuvent
+                  recevoir des termes de recherche, des adresses IP et, selon le service, des
+                  coordonnées géographiques. Les données effectivement traitées dépendent de
+                  l&apos;intégration et de votre utilisation. Google publie sa{" "}
+                  <a
+                    href="https://policies.google.com/privacy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    politique de confidentialité
+                  </a>{" "}
+                  et les{" "}
+                  <a
+                    href="https://cloud.google.com/maps-platform/terms"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    conditions de Google Maps Platform
+                  </a>
+                  . Ces documents généraux ne permettent pas de déterminer la durée de conservation
+                  applicable à chaque donnée de cette intégration ni les rôles contractuels propres
+                  à son utilisation ici. Le choix Google Maps est mémorisé séparément sur cet
+                  appareil pendant six mois. Vous pouvez le modifier ou retirer votre consentement
+                  depuis « Préférences de confidentialité » dans le pied de page. Le retrait ferme
+                  la carte intégrée pour les chargements suivants, mais ne peut pas effacer les
+                  données déjà transmises. L&apos;ouverture volontaire du lien d&apos;itinéraire
+                  lance Google Maps séparément de la carte intégrée.
+                </Typography>
+                <PrivacyPreferencesTrigger />
               </VStack>
 
               <VStack spacing="sm">

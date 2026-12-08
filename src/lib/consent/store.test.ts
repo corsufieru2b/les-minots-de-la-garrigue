@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { CONSENT_STORAGE_KEY } from "./registry";
+import { CONSENT_STORAGE_KEY, type ConsentServiceId } from "./registry";
 import { createConsentStore, type ConsentStoreEnvironment } from "./store";
 import { createConsentChoice, createConsentEnvelope, type ConsentStorage } from "./storage";
 
@@ -127,6 +127,9 @@ function createStoreHarness(initialNow: Date, options: StoreHarnessOptions = {})
     getScheduledCount() {
       return timers.size;
     },
+    createStore(serviceId: ConsentServiceId) {
+      return createConsentStore(serviceId, environment);
+    },
     store: createConsentStore("matterport", environment),
   };
 }
@@ -170,6 +173,129 @@ describe("consent store", () => {
     expect(harness.store.getSnapshot().status).toBe("refused");
     harness.emitStorageChange();
     expect(harness.store.getSnapshot().persistence).toBe("saved");
+
+    unsubscribe();
+  });
+
+  it("preserves Matterport when Google Maps consent is written to the shared envelope", () => {
+    const now = new Date("2026-12-08T12:00:00.000Z");
+    const matterportChoice = createConsentChoice("matterport", "accepted", now);
+    const harness = createStoreHarness(now, {
+      initialValue: JSON.stringify(createConsentEnvelope({ matterport: matterportChoice })),
+    });
+    const googleMapsStore = harness.createStore("googleMaps");
+    const unsubscribe = googleMapsStore.subscribe(() => undefined);
+
+    expect(googleMapsStore.getSnapshot().status).toBe("unknown");
+    googleMapsStore.choose("refused");
+
+    const storedServices = JSON.parse(harness.getStoredValue() ?? "{}").services;
+    expect(storedServices.matterport).toEqual(matterportChoice);
+    expect(storedServices.googleMaps.decision).toBe("refused");
+    expect(storedServices.googleMaps.expiresAt).toBe(
+      createConsentChoice("googleMaps", "refused", now).expiresAt,
+    );
+
+    unsubscribe();
+  });
+
+  it("expires each service independently while preserving the other consent", () => {
+    const now = new Date("2026-12-08T12:00:00.000Z");
+    const matterportChoice = createConsentChoice(
+      "matterport",
+      "accepted",
+      new Date("2026-06-08T12:00:00.000Z"),
+    );
+    const googleMapsChoice = createConsentChoice("googleMaps", "accepted", now);
+    const harness = createStoreHarness(now, {
+      initialValue: JSON.stringify(
+        createConsentEnvelope({ matterport: matterportChoice, googleMaps: googleMapsChoice }),
+      ),
+    });
+    const unsubscribeMatterport = harness.store.subscribe(() => undefined);
+
+    expect(harness.store.getSnapshot().status).toBe("expired");
+    const googleMapsStore = harness.createStore("googleMaps");
+    const unsubscribeGoogleMaps = googleMapsStore.subscribe(() => undefined);
+
+    expect(googleMapsStore.getSnapshot()).toMatchObject({
+      persistence: "saved",
+      status: "accepted",
+    });
+    expect(JSON.parse(harness.getStoredValue() ?? "{}").services.googleMaps).toEqual(
+      googleMapsChoice,
+    );
+    expect(JSON.parse(harness.getStoredValue() ?? "{}").services.matterport).toBeUndefined();
+
+    unsubscribeMatterport();
+    unsubscribeGoogleMaps();
+  });
+
+  it.each([
+    ["unknown", "unknown"],
+    ["unknown", "accepted"],
+    ["unknown", "refused"],
+    ["accepted", "unknown"],
+    ["accepted", "accepted"],
+    ["accepted", "refused"],
+    ["refused", "unknown"],
+    ["refused", "accepted"],
+    ["refused", "refused"],
+  ] as const)(
+    "keeps independent service snapshots for Matterport=%s and Google Maps=%s",
+    (matterportStatus, googleMapsStatus) => {
+      const now = new Date("2026-12-08T12:00:00.000Z");
+      const services: Partial<Record<ConsentServiceId, ReturnType<typeof createConsentChoice>>> =
+        {};
+
+      if (matterportStatus !== "unknown") {
+        services.matterport = createConsentChoice("matterport", matterportStatus, now);
+      }
+
+      if (googleMapsStatus !== "unknown") {
+        services.googleMaps = createConsentChoice("googleMaps", googleMapsStatus, now);
+      }
+
+      const harness = createStoreHarness(now, {
+        initialValue: JSON.stringify(createConsentEnvelope(services)),
+      });
+      const matterportStore = harness.createStore("matterport");
+      const googleMapsStore = harness.createStore("googleMaps");
+      const unsubscribeMatterport = matterportStore.subscribe(() => undefined);
+      const unsubscribeGoogleMaps = googleMapsStore.subscribe(() => undefined);
+
+      expect(matterportStore.getSnapshot().status).toBe(matterportStatus);
+      expect(googleMapsStore.getSnapshot().status).toBe(googleMapsStatus);
+
+      unsubscribeMatterport();
+      unsubscribeGoogleMaps();
+    },
+  );
+
+  it("withdraws Google Maps without changing the saved Matterport choice", () => {
+    const now = new Date("2026-12-08T12:00:00.000Z");
+    const acceptedAt = new Date(now.getTime() - 1_000);
+    const matterportChoice = createConsentChoice("matterport", "accepted", acceptedAt);
+    const googleMapsChoice = createConsentChoice("googleMaps", "accepted", acceptedAt);
+    const harness = createStoreHarness(now, {
+      initialValue: JSON.stringify(
+        createConsentEnvelope({ matterport: matterportChoice, googleMaps: googleMapsChoice }),
+      ),
+    });
+    const googleMapsStore = harness.createStore("googleMaps");
+    const unsubscribe = googleMapsStore.subscribe(() => undefined);
+
+    googleMapsStore.withdraw();
+
+    expect(googleMapsStore.getSnapshot()).toMatchObject({
+      action: "withdrawal",
+      persistence: "saved",
+      status: "refused",
+    });
+    expect(JSON.parse(harness.getStoredValue() ?? "{}").services).toMatchObject({
+      matterport: matterportChoice,
+      googleMaps: { decision: "refused" },
+    });
 
     unsubscribe();
   });

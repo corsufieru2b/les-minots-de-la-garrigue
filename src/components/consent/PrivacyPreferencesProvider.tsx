@@ -13,8 +13,9 @@ import {
   type ReactNode,
 } from "react";
 
-import { consentStore } from "@/lib/consent/store";
+import { consentStore, googleMapsConsentStore } from "@/lib/consent/store";
 
+import { GoogleMapsPreferenceControl } from "./GoogleMapsPreferenceControl";
 import { MatterportPreferenceControl } from "./MatterportPreferenceControl";
 import styles from "./PrivacyPreferencesDialog.module.css";
 
@@ -39,6 +40,11 @@ export function PrivacyPreferencesProvider({ children }: PrivacyPreferencesProvi
     consentStore.subscribe,
     consentStore.getSnapshot,
     consentStore.getServerSnapshot,
+  );
+  const googleMapsConsent = useSyncExternalStore(
+    googleMapsConsentStore.subscribe,
+    googleMapsConsentStore.getSnapshot,
+    googleMapsConsentStore.getServerSnapshot,
   );
 
   useEffect(() => {
@@ -127,6 +133,7 @@ export function PrivacyPreferencesProvider({ children }: PrivacyPreferencesProvi
             effacer les données déjà transmises.
           </p>
           <MatterportPreferenceControl snapshot={consent} />
+          <GoogleMapsPreferenceControl snapshot={googleMapsConsent} />
           <Link
             className={styles.policyLink}
             href="/politique-de-confidentialite"
